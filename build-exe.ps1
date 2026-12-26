@@ -63,6 +63,7 @@ static class Program {
                 File.WriteAllText(marker, buildTag);
             }
 
+            Process serverProc = null;
             if (!IsPortOpen("127.0.0.1", 47832)) {
                 var psi = new ProcessStartInfo {
                     FileName = Path.Combine(appDir, "node.exe"),
@@ -73,7 +74,7 @@ static class Program {
                     WindowStyle = ProcessWindowStyle.Hidden
                 };
                 psi.EnvironmentVariables["FOLIO_PORT"] = "47832";
-                Process.Start(psi);
+                serverProc = Process.Start(psi);
 
                 for (int i = 0; i < 30; i++) {
                     if (IsPortOpen("127.0.0.1", 47832)) break;
@@ -81,10 +82,42 @@ static class Program {
                 }
             }
 
-            Process.Start(new ProcessStartInfo("http://127.0.0.1:47832") { UseShellExecute = true });
+            string profileDir = Path.Combine(appDir, "WindowProfile");
+            Directory.CreateDirectory(profileDir);
+            string appHost = FindAppWindowHost();
+            if (appHost != null) {
+                var winPsi = new ProcessStartInfo {
+                    FileName = appHost,
+                    Arguments = "--app=http://127.0.0.1:47832 --user-data-dir=\"" + profileDir + "\" --window-size=1280,820 --no-first-run --no-default-browser-check",
+                    UseShellExecute = false
+                };
+                var winProc = Process.Start(winPsi);
+                if (winProc != null) {
+                    winProc.WaitForExit();
+                    if (serverProc != null && !serverProc.HasExited) {
+                        try { serverProc.Kill(); } catch {}
+                    }
+                }
+            } else {
+                Process.Start(new ProcessStartInfo("http://127.0.0.1:47832") { UseShellExecute = true });
+            }
         } catch (Exception ex) {
             MessageBox.Show("Could not start Folio:\n" + ex.Message, "Folio", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    static string FindAppWindowHost() {
+        string[] candidates = new[] {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), @"Microsoft\Edge\Application\msedge.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Microsoft\Edge\Application\msedge.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Edge\Application\msedge.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Google\Chrome\Application\chrome.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), @"Google\Chrome\Application\chrome.exe")
+        };
+        foreach (string p in candidates) {
+            if (File.Exists(p)) return p;
+        }
+        return null;
     }
 
     static bool IsPortOpen(string host, int port) {
