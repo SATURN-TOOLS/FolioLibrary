@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-reduced-motion="false">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio — Personal Creative Library</title>
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Minimal Title Bar -->
+    <header class="title-bar">
+      <div class="title-left">
+        <button id="btn-toggle-sidebar" class="glass-pill-btn" title="Toggle Menu (Ctrl+B)" aria-label="Toggle Menu">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="app-logo" aria-hidden="true">
+          <img src="/assets/icon.png" alt="Folio"
+            style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+        </div>
+        <span class="app-title">Folio</span>
+      </div>
+      <div class="title-controls">
+        <a id="btn-join-discord" class="discord-btn" href="https://discord.gg/ug4FdFnvRb" target="_blank" rel="noopener"
+          title="Join Discord">
+          <img src="/assets/DC.png" alt="" class="discord-btn-icon" />
+          <span>Join Discord</span>
+        </a>
+        <button id="btn-theme-toggle" class="glass-pill-btn" title="Switch Theme">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Glass Navigation (Hidden by default) -->
+      <aside id="sidebar-panel" class="sidebar collapsed" aria-label="Library Navigation">
+        <div>
+          <div class="nav-section-label">Library</div>
+          <div class="nav-list">
+            <button class="nav-item active" data-nav="dashboard">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                  <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                  <rect x="3" y="16" width="7" height="5" rx="1.5" />
+                </svg>
+                Dashboard
+              </span>
+            </button>
+            <button class="nav-item" data-nav="all">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                All Items
+              </span>
+              <span class="nav-count" id="count-all">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Categories</div>
+          <div class="nav-list">
+            <button class="nav-item" data-nav="Images">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                </svg>
+                Images
+              </span>
+              <span class="nav-count" id="count-Images">0</span>
+            </button>
+            <button class="nav-item" data-nav="Documents">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M16 13H8M16 17H8M10 9H8" />
+                </svg>
+                Documents
+              </span>
+              <span class="nav-count" id="count-Documents">0</span>
+            </button>
+            <button class="nav-item" data-nav="Comics">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                Comics
+              </span>
+              <span class="nav-count" id="count-Comics">0</span>
+            </button>
+            <button class="nav-item" data-nav="Audio">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+                Audio
+              </span>
+              <span class="nav-count" id="count-Audio">0</span>
+            </button>
+            <button class="nav-item" data-nav="Videos">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                Videos
+              </span>
+              <span class="nav-count" id="count-Videos">0</span>
+            </button>
+            <button class="nav-item" data-nav="Movies">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                  <line x1="7" y1="2" x2="7" y2="22" />
+                  <line x1="17" y1="2" x2="17" y2="22" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="2" y1="7" x2="7" y2="7" />
+                  <line x1="2" y1="17" x2="7" y2="17" />
+                  <line x1="17" y1="17" x2="22" y2="17" />
+                  <line x1="17" y1="7" x2="22" y2="7" />
+                </svg>
+                Movies
+              </span>
+              <span class="nav-count" id="count-Movies">0</span>
+            </button>
+            <button class="nav-item" data-nav="Websites/Projects">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+                Websites
+              </span>
+              <span class="nav-count" id="count-Websites">0</span>
+            </button>
+            <button class="nav-item" data-nav="Other">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path
+                    d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                  <path d="m3.3 7 8.7 5 8.7-5" />
+                  <path d="M12 22V12" />
+                </svg>
+                Other
+              </span>
+              <span class="nav-count" id="count-Other">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Views</div>
+          <div class="nav-list">
+            <button class="nav-item" data-nav="favorites">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                Favorites
+              </span>
+              <span class="nav-count" id="count-favorites">0</span>
+            </button>
+            <button class="nav-item" data-nav="missing">
+              <span class="nav-item-left">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+                Missing
+              </span>
+              <span class="nav-count" id="count-missing">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" data-nav="settings" style="width:100%;">
+            <span class="nav-item-left">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <path
+                  d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Settings
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-area">
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input id="global-search" type="search" placeholder="Search library..." aria-label="Search library" />
+          </div>
+
+          <div class="toolbar-actions">
+            <select id="filter-status" class="glass-select" aria-label="Filter by status">
+              <option value="all">All</option>
+              <option value="favorites">Favorites</option>
+              <option value="missing">Missing</option>
+            </select>
+
+            <select id="filter-ext" class="glass-select" aria-label="Filter by file format" style="display:none;">
+              <option value="all">All Formats</option>
+              <option value="PNG">.PNG</option>
+              <option value="JPG">.JPG / .JPEG</option>
+              <option value="WEBP">.WEBP</option>
+              <option value="GIF">.GIF</option>
+              <option value="SVG">.SVG</option>
+            </select>
+
+            <div class="segmented" role="group" aria-label="View Mode">
+              <button id="view-grid" class="active" title="Grid View">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+              </button>
+              <button id="view-list" title="List View">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg>
+              </button>
+            </div>
+
+            <button id="btn-edit-mode" class="glass-pill-btn" title="Select Multiple Items">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              <span>Edit</span>
+            </button>
+
+            <button id="btn-toggle-inspector" class="glass-pill-btn" title="Toggle Inspector">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M15 3v18" />
+              </svg>
+              <span>Details</span>
+            </button>
+
+            <button id="btn-add-files" class="btn btn-primary">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add Files
+            </button>
+            <button id="btn-add-website" class="btn btn-glass">
+              <svg class="svg-icon" viewBox="0 0 24 24">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              Website Folder
+            </button>
+          </div>
+        </div>
+
+        <div class="content-body">
+          <div id="main-view" class="scroll-pane"></div>
+          <aside id="inspector-panel" class="inspector" aria-label="Item Details"></aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-dialog" class="modal-dialog"></div>
+  </div>
+
+  <!-- Full-Bleed Reader Overlay (PDF, Image, Video, Website Studio & 3D Comic Book) -->
+  <div id="viewer-overlay" class="viewer-overlay" role="dialog" aria-modal="true"></div>
+
+  <!-- Multi-Select Floating Action Bar -->
+  <div id="batch-bar" class="batch-bar" aria-live="polite"></div>
+
+  <!-- Glass Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="runtime.js"></script>
+</body>
+
+</html>
